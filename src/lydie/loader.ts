@@ -211,7 +211,10 @@ export const coversOf = (properties: Record<string, unknown>): string[] =>
   Object.entries(properties)
     .filter(([key]) => key.toLowerCase() === "cover")
     .flatMap(([, value]) => value)
-    .filter((value) => typeof value === "string" && value !== "" && !/^#|^gradient:|^[a-z]+$/i.test(value))
+    .filter(
+      (value) =>
+        typeof value === "string" && value !== "" && !/^#|^gradient:|^[a-z]+$/i.test(value),
+    )
     .map(String);
 
 const lowerCaseKeys = (record: Record<string, unknown>) =>
