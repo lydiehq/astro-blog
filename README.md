@@ -9,8 +9,6 @@ A small blog for [Astro](https://astro.build) with [Lydie](https://lydie.co) as 
 - Light and dark, an RSS feed, a sitemap and link previews. No JavaScript in the browser.
 - One stylesheet, no CSS framework, about ten files to read.
 
-[The walkthrough](https://lydie.co/blog/astro-blog-with-lydie) goes through it step by step.
-
 ## Start
 
 ```bash
