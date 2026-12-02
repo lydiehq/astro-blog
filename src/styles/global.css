@@ -1,0 +1,421 @@
+/* Change these to make it yours. */
+:root {
+  --font: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --paper: light-dark(#fafbfa, #121715);
+  --ink: light-dark(#17211d, #e6ebe8);
+  --muted: light-dark(#5b6761, #98a49e);
+  --line: light-dark(#dde3df, #2a322f);
+  --tint: light-dark(#edf2ef, #1b2220);
+  --accent: light-dark(#0b6b4b, #6fd0a8);
+  --wide: 70rem;
+  --text: 42rem;
+  --radius: 0.5rem;
+  color-scheme: light dark;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  max-width: calc(var(--wide) + 2.5rem);
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.125rem/1.65 var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in oklab, currentcolor 35%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  border-radius: var(--radius);
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* --- Header and footer --- */
+
+.site-header,
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  font-size: 1rem;
+}
+
+.site-header a {
+  text-decoration: none;
+}
+
+.site-name {
+  font-weight: 650;
+}
+
+.site-footer {
+  margin-top: 6rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.draft {
+  padding: 0 0.5rem;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--paper);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* --- Home --- */
+
+.intro {
+  max-width: 22ch;
+  margin: clamp(2.5rem, 8vw, 6rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2rem, 5.2vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.latest a,
+.older a {
+  text-decoration: none;
+}
+
+.latest img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 1.5rem;
+}
+
+.latest h2 {
+  font-size: clamp(1.625rem, 3.4vw, 2.25rem);
+}
+
+.latest p:not(.meta),
+.older p:not(.meta) {
+  max-width: 38rem;
+  margin: 0.5rem 0;
+  color: var(--muted);
+}
+
+.older {
+  margin: 4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.older li {
+  border-top: 1px solid var(--line);
+}
+
+.older a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  padding: 1.75rem 0;
+}
+
+.older h2 {
+  font-size: 1.375rem;
+}
+
+.older a:hover p {
+  color: var(--muted);
+}
+
+.older img {
+  width: clamp(6rem, 22vw, 11rem);
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+/* --- A post --- */
+
+.post {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--text)) minmax(0, 1fr);
+}
+
+.post > * {
+  grid-column: 2;
+}
+
+.post header {
+  margin: clamp(2rem, 6vw, 4.5rem) 0 clamp(2rem, 5vw, 3rem);
+}
+
+.post h1 {
+  margin: 0.75rem 0 1rem;
+  font-size: clamp(2.125rem, 5.4vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 1.3125rem;
+  line-height: 1.5;
+}
+
+.post .cover {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  object-fit: cover;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.prose > * + * {
+  margin-top: 1.4em;
+}
+
+.prose a {
+  color: var(--accent);
+}
+
+.prose :is(h1, h2) {
+  margin-top: 2.2em;
+  font-size: 1.625rem;
+}
+
+.prose :is(h3, h4) {
+  margin-top: 1.8em;
+  font-size: 1.25rem;
+}
+
+.prose :is(h1, h2, h3, h4) + * {
+  margin-top: 0.7em;
+}
+
+.prose :is(ul, ol) {
+  padding-left: 1.4em;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose li::marker {
+  color: var(--muted);
+}
+
+.prose li:has(> input[type="checkbox"]) {
+  list-style: none;
+  margin-left: -1.4em;
+}
+
+.prose img {
+  width: 100%;
+  height: auto;
+}
+
+.prose :is(figure, p:has(> img), video) {
+  margin-block: 2.2em;
+}
+
+.prose figure {
+  margin-inline: 0;
+}
+
+.prose figure > p {
+  margin: 0;
+}
+
+.prose figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.prose audio {
+  width: 100%;
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--accent);
+}
+
+.prose mark {
+  padding: 0.05em 0.2em;
+  border-radius: 0.2em;
+  background: light-dark(#fbe9a1, #5c4d12);
+  color: inherit;
+}
+
+.prose hr {
+  margin-block: 3em;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.prose :is(th, td) {
+  padding: 0.6rem 1.5rem 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.875em;
+}
+
+.prose :not(pre) > code {
+  padding: 0.15em 0.35em;
+  border-radius: 0.3em;
+  background: var(--tint);
+}
+
+.prose pre {
+  overflow-x: auto;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--tint) !important;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  .astro-code,
+  .astro-code span {
+    color: var(--shiki-dark) !important;
+  }
+}
+
+/* Lydie's callouts, toggles and columns. */
+
+.callout {
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--tint);
+}
+
+.callout > * + * {
+  margin-top: 0.5em;
+}
+
+.callout-title {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.prose summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.prose summary > p {
+  display: inline;
+}
+
+.prose details > * + * {
+  margin-top: 0.8em;
+}
+
+.columns {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.columns > div > * + * {
+  margin-top: 1em;
+}
+
+.columns p:has(> img) {
+  margin: 0;
+}
+
+@media (min-width: 40rem) {
+  .columns {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+}
+
+/* Two pictures side by side get more room than the text has. */
+@media (min-width: 64rem) {
+  .prose .columns:has(img) {
+    margin-inline: -7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

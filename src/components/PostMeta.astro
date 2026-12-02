@@ -1,0 +1,13 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import { formatDate } from "../posts.ts";
+
+type Props = { post: CollectionEntry<"posts"> };
+const { date, status } = Astro.props.post.data;
+---
+
+<p class="meta">
+  <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+  {status === "Draft" && <span class="draft">Draft</span>}
+</p>

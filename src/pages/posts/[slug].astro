@@ -1,0 +1,55 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getImage, Image } from "astro:assets";
+import { render } from "astro:content";
+
+import PostMeta from "../../components/PostMeta.astro";
+import Layout from "../../layouts/Layout.astro";
+import { getPosts } from "../../posts.ts";
+
+export const getStaticPaths = (async () =>
+  (await getPosts()).map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }))) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { title, description, cover } = post.data;
+const { Content } = await render(post);
+// What other sites show when someone links to the post.
+const preview =
+  cover &&
+  (await getImage({
+    src: cover,
+    width: 1200,
+    height: 630,
+    fit: "cover",
+    format: "jpg",
+    layout: "none",
+  }));
+---
+
+<Layout title={title} description={description} image={preview?.src} article>
+  <article class="post">
+    <header>
+      <PostMeta post={post} />
+      <h1>{title}</h1>
+      {description && <p class="lead">{description}</p>}
+    </header>
+    {
+      cover && (
+        <Image
+          class="cover"
+          src={cover}
+          alt=""
+          width={1120}
+          priority
+          style={`view-transition-name: cover-${post.id}`}
+        />
+      )
+    }
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Layout>

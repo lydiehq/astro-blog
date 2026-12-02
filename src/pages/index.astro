@@ -1,0 +1,65 @@
+---
+import { Image } from "astro:assets";
+
+import PostMeta from "../components/PostMeta.astro";
+import Layout from "../layouts/Layout.astro";
+import { getPosts } from "../posts.ts";
+import { SITE } from "../site.ts";
+
+const [latest, ...older] = await getPosts();
+---
+
+<Layout>
+  <h1 class="intro">{SITE.description}</h1>
+
+  {
+    latest ? (
+      <article class="latest">
+        <a href={`/posts/${latest.id}/`}>
+          {latest.data.cover && (
+            <Image
+              src={latest.data.cover}
+              alt=""
+              width={1120}
+              height={630}
+              fit="cover"
+              priority
+              style={`view-transition-name: cover-${latest.id}`}
+            />
+          )}
+          <h2>{latest.data.title}</h2>
+        </a>
+        {latest.data.description && <p>{latest.data.description}</p>}
+        <PostMeta post={latest} />
+      </article>
+    ) : (
+      <p>Nothing here yet.</p>
+    )
+  }
+
+  <ul class="older">
+    {
+      older.map((post) => (
+        <li>
+          <a href={`/posts/${post.id}/`}>
+            <div>
+              <h2>{post.data.title}</h2>
+              {post.data.description && <p>{post.data.description}</p>}
+              <PostMeta post={post} />
+            </div>
+            {post.data.cover && (
+              <Image
+                src={post.data.cover}
+                alt=""
+                width={240}
+                height={180}
+                fit="cover"
+                style={`view-transition-name: cover-${post.id}`}
+              />
+            )}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Layout>

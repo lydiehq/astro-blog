@@ -1,0 +1,50 @@
+---
+import "@fontsource-variable/schibsted-grotesk";
+import "../styles/global.css";
+
+import { SITE } from "../site.ts";
+
+type Props = {
+  title?: string;
+  description?: string;
+  /** The picture link previews show: a path on this site. */
+  image?: string;
+  article?: boolean;
+};
+const { title, description = SITE.description, image, article = false } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.title}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang={SITE.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={title ?? SITE.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={article ? "article" : "website"} />
+    <meta property="og:url" content={canonical} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="site-name" href="/">{SITE.title}</a>
+      <a href="/rss.xml">RSS</a>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <span>© {new Date().getFullYear()} {SITE.title}</span>
+      <span>Written in <a href="https://lydie.co">Lydie</a></span>
+    </footer>
+  </body>
+</html>
