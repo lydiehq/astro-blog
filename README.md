@@ -12,9 +12,9 @@ A small blog for [Astro](https://astro.build) with [Lydie](https://lydie.co) as 
 ## Start
 
 ```bash
-npm create astro@latest -- --template lydiehq/astro-blog
+pnpm create astro@latest --template lydiehq/astro-blog
 cd <your folder>
-npm run dev
+pnpm dev
 ```
 
 It runs with sample posts until you connect a collection. You need Node 22.23.4 or newer.
@@ -73,7 +73,7 @@ Embedded posts become links. Embedded collections and math are not supported.
 | `src/content.config.ts` | Which rows are posts, and which properties the site can use                                |
 | `src/lydie/`            | The loader. It depends on nothing else here, so you can copy it to a site you already have |
 
-`npm test` checks the loader, `npm run check` the types.
+`pnpm test` checks the loader, `pnpm check` the types.
 
 ## Licence
 
