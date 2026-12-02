@@ -102,7 +102,9 @@ export function lydieLoader(options: Options): Loader {
             logger.warn(
               attachment
                 ? `"${row.title}": ${attachment.filename} is ${attachment.contentType}, which most browsers can't show. Use a JPEG or PNG.`
-                : `"${row.title}": no file called ${reference}`,
+                : /^https?:/.test(reference)
+                  ? `"${row.title}": the cover is a link to ${reference}. Upload the picture to use it.`
+                  : `"${row.title}": no file called ${reference}`,
             );
           }
           return placed;
@@ -202,14 +204,14 @@ const dateOf = (value: unknown): string | undefined =>
   typeof value === "string" ? /^\d{4}-\d{2}-\d{2}/.exec(value)?.[0] : undefined;
 
 /**
- * What may be the post's picture. "Add cover" in Lydie sets a colour, under the same name as a
- * Files property called Cover, so there can be two values, and one of them no file.
+ * What may be the post's picture: a Files property called Cover, or what "Add cover" on the page
+ * sets, which is kept under the same name and can also be a colour or a gradient.
  */
 export const coversOf = (properties: Record<string, unknown>): string[] =>
   Object.entries(properties)
     .filter(([key]) => key.toLowerCase() === "cover")
     .flatMap(([, value]) => value)
-    .filter((value) => typeof value === "string" && value !== "" && !/^#|^[a-z]+$/.test(value))
+    .filter((value) => typeof value === "string" && value !== "" && !/^#|^gradient:|^[a-z]+$/i.test(value))
     .map(String);
 
 const lowerCaseKeys = (record: Record<string, unknown>) =>

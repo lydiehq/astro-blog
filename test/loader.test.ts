@@ -41,6 +41,7 @@ test("a file by id", () => {
 test("a cover's colour in Lydie is not a picture", () => {
   assert.deepEqual(coversOf({ cover: "blue", Cover: [ID] }), [ID]);
   assert.deepEqual(coversOf({ Cover: [ID], cover: "#3b82f6" }), [ID]);
+  assert.deepEqual(coversOf({ cover: "gradient:dusk" }), []);
   assert.deepEqual(coversOf({ cover: "boat.jpg" }), ["boat.jpg"]);
   assert.deepEqual(coversOf({}), []);
 });
